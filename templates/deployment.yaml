@@ -1,0 +1,29 @@
+piVersion: apps/v1
+kind: Deployment
+metadata: 
+  name: mydp
+  namespace: prod
+  annotations:
+    Kubernetes.io/change-cause: 'this is myfirst version pods'
+spec: 
+  miniReadySeconds: 5
+  replicas: 4
+  selectors:
+    matchLables:
+      app: myblueapp
+  stratergy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxsurge: 25%
+      maxUnavailable: 25%
+  template:
+    metadata:
+      name: mypod
+      lables:
+      app: myblueapp
+    spec:
+      containers:
+        - name: myblue-container
+          image: longflew/ingress:BLUEPAGE
+          ports:
+           - containerport: 80
